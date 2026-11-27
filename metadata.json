@@ -1,0 +1,8 @@
+{
+  "name": "Tourmate - AI Travel Companion",
+  "description": "An AI-powered travel planning platform designed for the Bangladeshi domestic tourism market, offering itinerary planning, budget management, and group coordination.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": []
+}
