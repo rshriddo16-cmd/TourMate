@@ -1,0 +1,13 @@
+name = "tourmate-ai"
+main = "worker.ts"
+compatibility_date = "2026-10-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://rshriddo16-cmd.github.io"
+GEMINI_MODEL = "gemini-3.8-flash"
+
+# At most 6 plans a minute for one visitor.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 6, period = 60 }

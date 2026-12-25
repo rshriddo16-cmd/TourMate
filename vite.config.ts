@@ -5,14 +5,16 @@ import react from '@vitejs/plugin-react';
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, '.', '');
     return {
+      // Relative paths, so the site also works from a sub-folder such as GitHub Pages' /TourMate/
+      base: './',
       server: {
         port: 3000,
         host: '0.0.0.0',
       },
       plugins: [react()],
       define: {
-        'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-        'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
+        // The address of the server in /server. Never put an AI key here: anyone could read it on the site.
+        'process.env.AI_URL': JSON.stringify(env.AI_URL ?? process.env.AI_URL ?? '')
       },
       resolve: {
         alias: {
